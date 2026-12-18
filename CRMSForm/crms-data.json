@@ -1,0 +1,274 @@
+{
+  "technicians": [
+    {
+      "techId": "TECH101",
+      "fullName": "Default Technician",
+      "phone": null,
+      "email": null
+    },
+    {
+      "techId": "TECH102",
+      "fullName": "Juan Dela Cruz",
+      "phone": "0917 111 2233",
+      "email": "juan.delacruz@crms.local"
+    },
+    {
+      "techId": "TECH103",
+      "fullName": "Maria Santos",
+      "phone": "0918 222 3344",
+      "email": "maria.santos@crms.local"
+    },
+    {
+      "techId": "TECH104",
+      "fullName": "Paolo Reyes",
+      "phone": "0919 333 4455",
+      "email": "paolo.reyes@crms.local"
+    },
+    {
+      "techId": "TECH105",
+      "fullName": "Angela Garcia",
+      "phone": "0920 444 5566",
+      "email": "angela.garcia@crms.local"
+    },
+    {
+      "techId": "TECH106",
+      "fullName": "Rico Mercado",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "customers": [
+    {
+      "customerId": "CUS-001",
+      "fullName": "Mark John",
+      "phone": null,
+      "email": null
+    },
+    {
+      "customerId": "CUS-002",
+      "fullName": "Jose Ramirez",
+      "phone": "0905 123 4567",
+      "email": "jose.ramirez@email.com"
+    },
+    {
+      "customerId": "CUS-003",
+      "fullName": "Ana Villanueva",
+      "phone": "0906 234 5678",
+      "email": "ana.villanueva@email.com"
+    },
+    {
+      "customerId": "CUS-004",
+      "fullName": "Carlo Mendoza",
+      "phone": "0915 345 6789",
+      "email": null
+    },
+    {
+      "customerId": "CUS-005",
+      "fullName": "Liza Bautista",
+      "phone": "0916 456 7890",
+      "email": "liza.bautista@email.com"
+    },
+    {
+      "customerId": "CUS-006",
+      "fullName": "Ramon Torres",
+      "phone": "0927 567 8901",
+      "email": null
+    },
+    {
+      "customerId": "CUS-007",
+      "fullName": "Grace Navarro",
+      "phone": "0928 678 9012",
+      "email": "grace.navarro@email.com"
+    },
+    {
+      "customerId": "CUS-008",
+      "fullName": "Kevin Aquino",
+      "phone": "0935 789 0123",
+      "email": "kevin.aquino@email.com"
+    },
+    {
+      "customerId": "CUS-009",
+      "fullName": "Pedro Cruz",
+      "phone": null,
+      "email": null
+    }
+  ],
+  "tickets": [
+    {
+      "ticketNumber": "REP-2026-001",
+      "customerId": "CUS-001",
+      "deviceModel": "Dell XPS 15",
+      "priority": "Normal",
+      "status": "Diagnosing",
+      "estimatedCost": 150.0,
+      "dateReceived": "2026-01-01T09:00:00",
+      "deviceType": "Laptop",
+      "serialNumber": null,
+      "problemDescription": "Needs diagnosis.",
+      "notes": null,
+      "createdBy": "TECH101",
+      "updatedBy": null,
+      "updatedAt": null
+    },
+    {
+      "ticketNumber": "REP-2026-002",
+      "customerId": "CUS-002",
+      "deviceModel": "Lenovo ThinkPad T480",
+      "priority": "High",
+      "status": "In Progress",
+      "estimatedCost": 2800.0,
+      "dateReceived": "2026-12-10T10:15:00",
+      "deviceType": "Laptop",
+      "serialNumber": "PF1A2B3C",
+      "problemDescription": "Won't turn on, no charging light.",
+      "notes": "Charger tested OK. Checking motherboard.",
+      "createdBy": "TECH102",
+      "updatedBy": "TECH102",
+      "updatedAt": "2026-12-11T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-003",
+      "customerId": "CUS-003",
+      "deviceModel": "Samsung Galaxy A54",
+      "priority": "Normal",
+      "status": "Awaiting Parts",
+      "estimatedCost": 3500.0,
+      "dateReceived": "2026-12-11T14:30:00",
+      "deviceType": "Phone",
+      "serialNumber": "R58T1234ABC",
+      "problemDescription": "Cracked screen and battery drains fast.",
+      "notes": "Waiting for replacement screen.",
+      "createdBy": "TECH103",
+      "updatedBy": "TECH103",
+      "updatedAt": "2026-12-12T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-004",
+      "customerId": "CUS-004",
+      "deviceModel": "Custom Gaming PC",
+      "priority": "Normal",
+      "status": "Diagnosing",
+      "estimatedCost": 1200.0,
+      "dateReceived": "2026-12-12T09:45:00",
+      "deviceType": "Desktop",
+      "serialNumber": null,
+      "problemDescription": "Random restarts while gaming.",
+      "notes": "Check PSU and RAM.",
+      "createdBy": "TECH102",
+      "updatedBy": null,
+      "updatedAt": null
+    },
+    {
+      "ticketNumber": "REP-2026-005",
+      "customerId": "CUS-005",
+      "deviceModel": "HP Pavilion 15",
+      "priority": "Low",
+      "status": "Ready for Pickup",
+      "estimatedCost": 1800.0,
+      "dateReceived": "2026-12-08T11:00:00",
+      "deviceType": "Laptop",
+      "serialNumber": "5CD1234XYZ",
+      "problemDescription": "Keyboard keys not working.",
+      "notes": "Keyboard replaced. Tested.",
+      "createdBy": "TECH104",
+      "updatedBy": "TECH104",
+      "updatedAt": "2026-12-09T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-006",
+      "customerId": "CUS-006",
+      "deviceModel": "Epson L3210",
+      "priority": "Low",
+      "status": "In Progress",
+      "estimatedCost": 900.0,
+      "dateReceived": "2026-12-13T13:20:00",
+      "deviceType": "Printer",
+      "serialNumber": "X5Y6Z7890",
+      "problemDescription": "Paper jam and streaky prints.",
+      "notes": null,
+      "createdBy": "TECH103",
+      "updatedBy": "TECH103",
+      "updatedAt": "2026-12-14T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-007",
+      "customerId": "CUS-007",
+      "deviceModel": "iPad 9th Gen",
+      "priority": "Normal",
+      "status": "Awaiting Parts",
+      "estimatedCost": 2200.0,
+      "dateReceived": "2026-12-09T16:10:00",
+      "deviceType": "Tablet",
+      "serialNumber": "DMPXYZ1234",
+      "problemDescription": "Not charging.",
+      "notes": "Charging port on order.",
+      "createdBy": "TECH105",
+      "updatedBy": "TECH105",
+      "updatedAt": "2026-12-10T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-008",
+      "customerId": "CUS-008",
+      "deviceModel": "Acer Aspire 5",
+      "priority": "Low",
+      "status": "Ready for Pickup",
+      "estimatedCost": 2500.0,
+      "dateReceived": "2026-12-05T10:00:00",
+      "deviceType": "Laptop",
+      "serialNumber": "NXA1B2C3D4",
+      "problemDescription": "Slow performance, needs SSD upgrade.",
+      "notes": "SSD installed, Windows reinstalled.",
+      "createdBy": "TECH104",
+      "updatedBy": "TECH102",
+      "updatedAt": "2026-12-06T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-009",
+      "customerId": "CUS-002",
+      "deviceModel": "iPhone 12",
+      "priority": "Urgent",
+      "status": "In Progress",
+      "estimatedCost": 4500.0,
+      "dateReceived": "2026-12-14T08:50:00",
+      "deviceType": "Phone",
+      "serialNumber": "F2LXYZ9876",
+      "problemDescription": "Water damage.",
+      "notes": "Cleaning board. Customer needs it ASAP.",
+      "createdBy": "TECH105",
+      "updatedBy": "TECH105",
+      "updatedAt": "2026-12-15T16:00:00"
+    },
+    {
+      "ticketNumber": "REP-2026-010",
+      "customerId": "CUS-003",
+      "deviceModel": "Dell OptiPlex 3080",
+      "priority": "Normal",
+      "status": "Diagnosing",
+      "estimatedCost": 800.0,
+      "dateReceived": "2026-12-15T15:40:00",
+      "deviceType": "Desktop",
+      "serialNumber": "8H7G6F5",
+      "problemDescription": "Virus infection, popups everywhere.",
+      "notes": null,
+      "createdBy": "TECH102",
+      "updatedBy": null,
+      "updatedAt": null
+    },
+    {
+      "ticketNumber": "REP-2026-011",
+      "customerId": "CUS-009",
+      "deviceModel": "Asus VivoBook",
+      "priority": "Normal",
+      "status": "Diagnosing",
+      "estimatedCost": 500.0,
+      "dateReceived": "2026-12-17T13:09:00",
+      "deviceType": "Laptop",
+      "serialNumber": null,
+      "problemDescription": "No power.",
+      "notes": "Added custom customer and technician.",
+      "createdBy": "TECH106",
+      "updatedBy": null,
+      "updatedAt": null
+    }
+  ]
+}

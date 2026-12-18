@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ComputerRepairManagementSystem.csproj" />
+  <Project Path="CRMSForm/CRMSForm.csproj" Id="94837fd7-05a2-4483-83bf-24de5766de3f" />
+</Solution>
