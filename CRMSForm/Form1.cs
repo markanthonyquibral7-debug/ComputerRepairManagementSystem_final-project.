@@ -30,7 +30,7 @@ namespace CRMSForm
             ShowPage(_initialMode == PortalLoginMode.Technician ? 1 : 0);
         }
 
-        /// <summary>Each role only gets its own portal: the other portal's menu entry is hidden.</summary>
+        /// <summary>Each role only gets its own portal.</summary>
         private void ApplyRoleAccess()
         {
             bool technician = _initialMode == PortalLoginMode.Technician;
@@ -38,7 +38,6 @@ namespace CRMSForm
             navCustomer.Visible = !technician;
             navTechnician.Visible = technician;
 
-            // Only one entry is left, so put it in the first slot.
             (technician ? navTechnician : navCustomer).Location = navCustomer.Location;
             lblNavCaption.Text = technician ? "TECHNICIAN" : "CUSTOMER";
         }
@@ -87,7 +86,6 @@ namespace CRMSForm
 
         private void ShowPage(int page)
         {
-            // Safety net: never show a portal that does not belong to the logged-in role.
             page = _initialMode == PortalLoginMode.Technician ? 1 : 0;
             bool customer = page == 0;
 
@@ -117,6 +115,7 @@ namespace CRMSForm
         private void btnCustSearch_Click(object sender, EventArgs e)
         {
             string number = txtCustTicket.Text.Trim();
+
             if (number.Length == 0)
             {
                 ShowCustomerMessage("Please enter your repair ticket number.", true);
@@ -126,6 +125,7 @@ namespace CRMSForm
             try
             {
                 RepairTicket ticket = _db.GetTicket(number);
+
                 if (ticket == null)
                 {
                     ClearCustomerResult();
@@ -165,6 +165,7 @@ namespace CRMSForm
         private void btnTechLogin_Click(object sender, EventArgs e)
         {
             string id = txtTechId.Text.Trim();
+
             try
             {
                 if (id.Length == 0 || !_db.TechnicianExists(id))
@@ -189,6 +190,8 @@ namespace CRMSForm
             }
         }
 
+        // ---------------- REPAIR TICKETS ----------------
+
         private void LoadTickets(string reselectTicket)
         {
             gridTickets.DataSource = _db.GetAllTickets();
@@ -203,10 +206,32 @@ namespace CRMSForm
             gridTickets.Columns["EstimatedCost"].HeaderText = "ESTIMATED COST";
             gridTickets.Columns["EstimatedCost"].DefaultCellStyle.Format = "C2";
 
+            // FIX COLUMN TEXT DISPLAY
+            gridTickets.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.AllCells;
+
+            gridTickets.ScrollBars = ScrollBars.Both;
+
+            gridTickets.ColumnHeadersDefaultCellStyle.WrapMode =
+                DataGridViewTriState.False;
+
+            gridTickets.ColumnHeadersHeightSizeMode =
+                DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+
+            gridTickets.DefaultCellStyle.WrapMode =
+                DataGridViewTriState.False;
+
+            gridTickets.AutoResizeColumns(
+                DataGridViewAutoSizeColumnsMode.AllCells
+            );
+
+            // Reselect ticket
             gridTickets.ClearSelection();
+
             foreach (DataGridViewRow row in gridTickets.Rows)
             {
-                if (reselectTicket == null || (row.DataBoundItem as RepairTicket)?.TicketNumber == reselectTicket)
+                if (reselectTicket == null ||
+                    (row.DataBoundItem as RepairTicket)?.TicketNumber == reselectTicket)
                 {
                     row.Selected = true;
                     gridTickets.CurrentCell = row.Cells[0];
@@ -221,20 +246,22 @@ namespace CRMSForm
             {
                 return null;
             }
+
             return gridTickets.SelectedRows[0].DataBoundItem as RepairTicket;
         }
 
         private void gridTickets_SelectionChanged(object sender, EventArgs e)
         {
             RepairTicket ticket = SelectedTicket();
+
             if (ticket != null)
             {
                 int idx = cmbStatus.Items.IndexOf(ticket.Status);
-                cmbStatus.SelectedIndex = idx; // -1 clears the selection if the status is unknown
+                cmbStatus.SelectedIndex = idx;
             }
         }
 
-        /// <summary>Colors the Status column text to match the status (green = ready, orange = waiting, ...).</summary>
+        /// <summary>Colors the Status column text to match the status.</summary>
         private void gridTickets_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (e.RowIndex < 0 || e.Value == null) return;
@@ -249,12 +276,14 @@ namespace CRMSForm
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             RepairTicket ticket = SelectedTicket();
+
             if (ticket == null)
             {
                 MessageBox.Show("Select a ticket in the list first.", "No ticket selected",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             if (cmbStatus.SelectedItem == null)
             {
                 MessageBox.Show("Choose a new status.", "No status selected",
@@ -267,6 +296,7 @@ namespace CRMSForm
                 string newStatus = cmbStatus.SelectedItem.ToString();
                 _db.UpdateStatus(ticket.TicketNumber, newStatus, _loggedInTech);
                 LoadTickets(ticket.TicketNumber);
+
                 lblTechState.Text = "Logged in as " + _loggedInTech + " - " + ticket.TicketNumber +
                                     " updated to " + newStatus;
                 lblTechState.ForeColor = Theme.Success;
@@ -280,6 +310,7 @@ namespace CRMSForm
         private void btnDelete_Click(object sender, EventArgs e)
         {
             RepairTicket ticket = SelectedTicket();
+
             if (ticket == null)
             {
                 MessageBox.Show("Select a ticket in the list first.", "No ticket selected",
@@ -293,16 +324,17 @@ namespace CRMSForm
                 "Customer: " + ticket.CustomerName + "\n" +
                 "Device: " + ticket.DeviceModel + "\n\n" +
                 "This cannot be undone.",
-                "Delete ticket", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                "Delete ticket", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
             if (answer != DialogResult.Yes) return;
 
             try
             {
                 int index = gridTickets.CurrentRow != null ? gridTickets.CurrentRow.Index : 0;
                 bool removed = _db.DeleteTicket(ticket.TicketNumber);
-                LoadTickets("\u0000none"); // reload; nothing matches, so no row is auto-picked
+                LoadTickets("\u0000none");
 
-                // Select the row that took the deleted one's place (or the last row).
                 if (gridTickets.Rows.Count > 0)
                 {
                     int next = Math.Min(index, gridTickets.Rows.Count - 1);
@@ -331,8 +363,10 @@ namespace CRMSForm
 
                     RepairTicket t = dlg.CreatedTicket;
                     LoadTickets(t.TicketNumber);
+
                     lblTechState.Text = "Logged in as " + _loggedInTech + " - created " + t.TicketNumber;
                     lblTechState.ForeColor = Theme.Success;
+
                     MessageBox.Show(
                         "Ticket created.\n\nTicket number: " + t.TicketNumber +
                         "\nCustomer: " + t.CustomerName + " (" + t.CustomerId + ")" +
@@ -355,8 +389,10 @@ namespace CRMSForm
                     if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
                     Technician t = dlg.CreatedTechnician;
+
                     lblTechState.Text = "Logged in as " + _loggedInTech + " - added technician " + t.TechId;
                     lblTechState.ForeColor = Theme.Success;
+
                     MessageBox.Show(
                         "Technician added.\n\nTechnician ID: " + t.TechId + "\nName: " + t.FullName +
                         "\n\nThey can now log in with this ID.",
@@ -390,10 +426,12 @@ namespace CRMSForm
                 "Last update: " + (t.UpdatedAt.HasValue
                     ? t.UpdatedAt.Value.ToString("MMM d, yyyy h:mm tt") + " by " + Dash(t.UpdatedBy)
                     : "-");
+
             MessageBox.Show(text, "Ticket details", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        private static string Dash(string s) => string.IsNullOrWhiteSpace(s) ? "-" : s;
+        private static string Dash(string s) =>
+            string.IsNullOrWhiteSpace(s) ? "-" : s;
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
@@ -411,12 +449,12 @@ namespace CRMSForm
 
         private static void ShowDbError(Exception ex)
         {
-            MessageBox.Show("Data error:\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show("Data error:\n" + ex.Message, "Error",
+                MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
         private void lblTicketsTitle_Click(object sender, EventArgs e)
         {
-
         }
     }
 }
